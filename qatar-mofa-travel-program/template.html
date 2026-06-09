@@ -30,135 +30,86 @@ body{font-family:var(--ar);color:var(--ink);-webkit-font-smoothing:antialiased;
 
 .page{
   width:210mm;height:297mm;background:var(--paper);position:relative;overflow:hidden;
-  padding:13.5mm 15mm 0 15mm;display:flex;flex-direction:column;
+  padding:14mm 15mm;display:flex;flex-direction:column;
 }
 
-/* ===================== TITLE BLOCK ===================== */
-.titlebar{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.eyebrow{font-family:var(--lat);font-weight:500;font-size:8.5px;letter-spacing:.32em;
-  text-transform:uppercase;color:var(--gold);margin-bottom:5px}
-h1{font-family:var(--ar);font-weight:700;font-size:27px;line-height:1.04;color:var(--maroon);
-  letter-spacing:-.01em}
-.subtitle{font-family:var(--ar);font-weight:400;font-size:10.5px;color:var(--muted);
-  margin-top:6px;letter-spacing:.005em}
-.subtitle b{color:var(--ink);font-weight:500}
-
-.period-chip{flex:none;border:1px solid var(--line);border-radius:8px;background:#fff;
-  padding:7px 12px 8px;text-align:center;min-width:118px;box-shadow:0 1px 0 rgba(110,15,44,.03)}
-.period-chip .lbl{font-family:var(--lat);font-weight:600;font-size:7px;letter-spacing:.26em;
-  text-transform:uppercase;color:var(--gold)}
-.period-chip .val{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--maroon-deep);
-  margin-top:3px;letter-spacing:.01em;direction:ltr}
-
-.rule{margin-top:11px;height:0;border-top:2px solid var(--maroon)}
-.rule-gold{margin-top:2.5px;height:0;border-top:1px solid var(--gold-soft);opacity:.7}
-
 /* ===================== SECTION HEADERS ===================== */
-.sec-head{display:flex;align-items:center;gap:9px;margin:13px 0 7px}
-.sec-num{font-family:var(--mono);font-weight:500;font-size:10px;color:#fff;background:var(--maroon);
-  border-radius:4px;padding:2px 6px;letter-spacing:.04em}
-.sec-title{font-family:var(--ar);font-weight:700;font-size:13.5px;color:var(--ink)}
+.sec-head{display:flex;align-items:center;gap:11px;margin:0 0 9px}
+.sec-head.s2{margin-top:14px}
+.sec-num{font-family:var(--mono);font-weight:500;font-size:13px;color:#fff;background:var(--maroon);
+  border-radius:5px;padding:3px 8px;letter-spacing:.04em}
+.sec-title{font-family:var(--ar);font-weight:700;font-size:17px;color:var(--ink)}
 .sec-rule{flex:1;height:0;border-top:1px solid var(--line)}
 
 /* ===================== MAP ===================== */
-.map-panel{position:relative;border:1px solid var(--line);border-radius:11px;overflow:hidden;
-  background:linear-gradient(180deg,#FDFCFB,#F7EFF1);height:78mm;
+.map-panel{position:relative;border:1px solid var(--line);border-radius:13px;overflow:hidden;
+  background:linear-gradient(180deg,#FDFCFB,#F7EFF1);height:116mm;flex:none;
   box-shadow:inset 0 0 0 1px #fff}
 .map-svg{display:block;width:100%;height:100%}
-.map-svg .city{font-family:var(--ar);font-weight:500;font-size:15px;fill:var(--ink)}
-.map-svg .city.origin{font-weight:700;font-size:17px;fill:var(--maroon-deep)}
-.map-svg .origin-sub{font-family:var(--ar);font-weight:400;font-size:10.5px;fill:var(--muted)}
-.map-svg .m-tag{font-family:var(--mono);font-weight:500;font-size:12px;fill:var(--maroon);letter-spacing:.02em}
+.map-svg .city{font-family:var(--ar);font-weight:500;font-size:17px;fill:var(--ink)}
+.map-svg .city.origin{font-weight:700;font-size:20px;fill:var(--maroon-deep)}
+.map-svg .origin-sub{font-family:var(--ar);font-weight:400;font-size:13px;fill:var(--muted)}
+.map-svg .m-tag{font-family:var(--mono);font-weight:500;font-size:15px;fill:var(--maroon);letter-spacing:.02em}
 
-.legend{position:absolute;left:10px;bottom:9px;display:flex;gap:14px;align-items:center;
-  background:rgba(252,251,249,.9);border:1px solid var(--line);border-radius:8px;
-  padding:6px 11px;backdrop-filter:blur(2px)}
-.legend .item{display:flex;align-items:center;gap:6px;font-family:var(--ar);font-weight:500;
-  font-size:9.5px;color:var(--ink)}
-.legend .dash{width:20px;height:0;border-top:2.2px dashed var(--maroon)}
-.legend .tag{font-family:var(--mono);font-weight:500;font-size:9px;color:var(--maroon);
-  border:1px solid var(--maroon);border-radius:4px;padding:1px 4px;background:#fff}
-.legend .sep{width:1px;height:13px;background:var(--line)}
+.legend{position:absolute;left:13px;bottom:12px;display:flex;gap:17px;align-items:center;
+  background:rgba(252,251,249,.92);border:1px solid var(--line);border-radius:9px;
+  padding:8px 14px;backdrop-filter:blur(2px)}
+.legend .item{display:flex;align-items:center;gap:7px;font-family:var(--ar);font-weight:500;
+  font-size:11.5px;color:var(--ink)}
+.legend .dash{width:24px;height:0;border-top:2.4px dashed var(--maroon)}
+.legend .tag{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--maroon);
+  border:1px solid var(--maroon);border-radius:4px;padding:1px 5px;background:#fff}
+.legend .sep{width:1px;height:16px;background:var(--line)}
 
 /* ===================== ITINERARY TABLE ===================== */
-.tbl{display:grid;grid-template-columns:96px 74px 1fr 96px 96px;
-  border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.tbl{flex:1;display:grid;grid-template-columns:118px 92px 1fr 116px 116px;
+  grid-auto-rows:1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .tbl > div{border-bottom:1px solid var(--line-soft);display:flex;flex-direction:column;
-  justify-content:center;padding:7px 8px}
-.th{background:var(--maroon);color:#fff;font-family:var(--ar);font-weight:500;font-size:10.5px;
-  text-align:center;border-bottom:none !important;padding:7px 8px !important}
+  justify-content:center;padding:9px 12px}
+.th{background:var(--maroon);color:#fff;font-family:var(--ar);font-weight:500;font-size:13px;
+  text-align:center;border-bottom:none !important;padding:11px 12px !important;flex:none}
 .th.start{text-align:right}
+.tbl .th{max-height:13mm}
 
 /* mission divider */
-.divider{grid-column:1/-1;flex-direction:row !important;align-items:center;gap:10px;
-  background:var(--tint);padding:6px 12px !important}
-.divider .mtag{font-family:var(--mono);font-weight:500;font-size:11px;color:var(--gold);
-  border:1px solid var(--gold-soft);border-radius:5px;padding:2px 7px;background:#fff;letter-spacing:.02em}
-.divider .mtitle{font-family:var(--ar);font-weight:700;font-size:12px;color:var(--maroon-deep)}
-.divider .mrange{font-family:var(--ar);font-weight:400;font-size:10px;color:var(--muted);margin-right:auto}
+.divider{grid-column:1/-1;flex:none !important;flex-direction:row !important;align-items:center;gap:13px;
+  background:var(--tint);min-height:12mm;padding:8px 16px !important}
+.divider .mtag{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--gold);
+  border:1px solid var(--gold-soft);border-radius:6px;padding:3px 9px;background:#fff;letter-spacing:.02em}
+.divider .mtitle{font-family:var(--ar);font-weight:700;font-size:15px;color:var(--maroon-deep)}
+.divider .mrange{font-family:var(--ar);font-weight:400;font-size:12px;color:var(--muted);margin-right:auto}
 
 /* data cells */
 .c-date{align-items:flex-start;text-align:right}
-.c-date .dnum{font-family:var(--ar);font-weight:700;font-size:14px;color:var(--maroon);line-height:1}
-.c-date .dnum .mon{font-weight:500;font-size:11px;color:var(--maroon);margin-right:2px}
-.c-date .dyear{font-family:var(--mono);font-weight:400;font-size:8.5px;color:var(--muted);margin-top:2px}
+.c-date .dnum{font-family:var(--ar);font-weight:700;font-size:20px;color:var(--maroon);line-height:1}
+.c-date .dnum .mon{font-weight:500;font-size:14px;color:var(--maroon);margin-right:3px}
+.c-date .dyear{font-family:var(--mono);font-weight:400;font-size:10px;color:var(--muted);margin-top:3px}
 .c-day{align-items:center;text-align:center}
-.c-day span{font-family:var(--ar);font-weight:400;font-size:11px;color:var(--muted)}
+.c-day span{font-family:var(--ar);font-weight:400;font-size:14px;color:var(--muted)}
 
 .c-route{align-items:center}
-.route{display:flex;align-items:center;justify-content:center;gap:9px}
-.route .city{font-family:var(--ar);font-weight:500;font-size:12.5px;color:var(--ink)}
-.route .arr{font-family:var(--lat);font-weight:400;font-size:14px;color:var(--gold);line-height:1}
+.route{display:flex;align-items:center;justify-content:center;gap:12px}
+.route .city{font-family:var(--ar);font-weight:500;font-size:17px;color:var(--ink)}
+.route .arr{font-family:var(--lat);font-weight:400;font-size:22px;color:var(--gold);line-height:1}
 
 .c-time{align-items:center;text-align:center}
-.c-time .tv{font-family:var(--mono);font-weight:500;font-size:12.5px;color:var(--maroon);direction:ltr}
-.c-time .tp{font-family:var(--ar);font-weight:400;font-size:8.5px;color:var(--muted);margin-top:2px}
+.c-time .tv{font-family:var(--mono);font-weight:500;font-size:17px;color:var(--maroon);direction:ltr}
+.c-time .tp{font-family:var(--ar);font-weight:400;font-size:11px;color:var(--muted);margin-top:3px}
 
 /* special full-width rows */
-.special{grid-column:1/-1;flex-direction:row !important;align-items:center;gap:11px;
-  padding:8px 14px !important}
+.special{grid-column:1/-1;flex-direction:row !important;align-items:center;gap:14px;
+  min-height:15mm;padding:10px 18px !important}
 .special .ic{flex:none;display:flex;align-items:center;justify-content:center}
-.special .stitle{font-family:var(--ar);font-weight:700;font-size:12px;color:var(--ink)}
-.special .sdate{font-family:var(--ar);font-weight:400;font-size:10px;color:var(--muted);margin-right:auto;direction:rtl}
-.rest{background-image:repeating-linear-gradient(-45deg,#F8F3F4 0 6px,#FFFFFF 6px 12px)}
+.special .stitle{font-family:var(--ar);font-weight:700;font-size:15px;color:var(--ink)}
+.special .sdate{font-family:var(--ar);font-weight:400;font-size:12px;color:var(--muted);margin-right:auto;direction:rtl}
+.rest{background-image:repeating-linear-gradient(-45deg,#F8F3F4 0 7px,#FFFFFF 7px 14px)}
 .event{background:#F3E1E6}
 .event .stitle{color:var(--maroon-deep)}
 .tbl > div:last-child{border-bottom:none}
-
-/* ===================== APPROVAL ===================== */
-.approval{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:13px}
-.appbox{border:1px solid var(--line);border-radius:10px;padding:11px 14px 12px;background:#fff}
-.appbox .cap{font-family:var(--ar);font-weight:700;font-size:11px;color:var(--maroon);margin-bottom:20px}
-.appbox .sigline{height:0;border-top:1px solid var(--ink);opacity:.35;margin-bottom:6px}
-.appbox .fields{display:flex;justify-content:space-between}
-.appbox .fields span{font-family:var(--ar);font-weight:400;font-size:9px;color:var(--muted)}
-
-/* ===================== FOOTER ===================== */
-.footer{margin-top:auto;border-top:1px solid var(--line);display:flex;
-  justify-content:space-between;align-items:center;padding:6px 0 7px}
-.footer .pg{font-family:var(--mono);font-weight:500;font-size:8px;letter-spacing:.14em;color:var(--muted)}
-.footer .note{font-family:var(--ar);font-weight:400;font-size:8.5px;color:var(--muted);text-align:left}
-.maroon-bar{height:4mm;background:linear-gradient(90deg,var(--maroon-deep),var(--maroon) 55%,var(--gold) 140%);
-  margin:0 -15mm}
 </style>
 </head>
 <body>
 <div class="page">
-
-  <!-- ===== TITLE ===== -->
-  <header class="titlebar">
-    <div>
-      <div class="eyebrow">Travel &amp; Movement Program</div>
-      <h1>برنامج التحرّكات والرحلات</h1>
-      <div class="subtitle">مهمتان رسميتان — <b>باريس وجنيف</b> · للتنسيق الرسمي · الإصدار 09 يونيو 2026</div>
-    </div>
-    <div class="period-chip">
-      <div class="lbl">Period</div>
-      <div class="val">11&nbsp;–&nbsp;17 JUN 2026</div>
-    </div>
-  </header>
-  <div class="rule"></div>
-  <div class="rule-gold"></div>
 
   <!-- ===== SECTION 01 : MAP ===== -->
   <div class="sec-head">
@@ -177,7 +128,7 @@ h1{font-family:var(--ar);font-weight:700;font-size:27px;line-height:1.04;color:v
   </div>
 
   <!-- ===== SECTION 02 : ITINERARY ===== -->
-  <div class="sec-head">
+  <div class="sec-head s2">
     <span class="sec-num">02</span>
     <span class="sec-title">برنامج الرحلات التفصيلي</span>
     <span class="sec-rule"></span>
@@ -214,8 +165,8 @@ h1{font-family:var(--ar);font-weight:700;font-size:27px;line-height:1.04;color:v
 
     <!-- REST -->
     <div class="special rest">
-      <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" fill="#8A1538"/></svg></span>
-      <span class="stitle">يوم راحة <span style="font-weight:400;color:var(--muted);font-size:10px">(بالدوحة)</span></span>
+      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" fill="#8A1538"/></svg></span>
+      <span class="stitle">يوم راحة <span style="font-weight:400;color:var(--muted);font-size:13px">(بالدوحة)</span></span>
       <span class="sdate">الأحد · 14 يونيو 2026</span>
     </div>
 
@@ -235,7 +186,7 @@ h1{font-family:var(--ar);font-weight:700;font-size:27px;line-height:1.04;color:v
 
     <!-- EVENT -->
     <div class="special event">
-      <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 19.9 6.6 18.9l1.2-6L3.3 8.8l6.1-.7z" fill="#8A1538"/></svg></span>
+      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 19.9 6.6 18.9l1.2-6L3.3 8.8l6.1-.7z" fill="#8A1538"/></svg></span>
       <span class="stitle">الحدث الرسمي — جنيف</span>
       <span class="sdate">الثلاثاء · 16 يونيو 2026</span>
     </div>
@@ -247,27 +198,6 @@ h1{font-family:var(--ar);font-weight:700;font-size:27px;line-height:1.04;color:v
     <div class="c-time"><span class="tv">09:25</span><span class="tp">صباحاً</span></div>
     <div class="c-time"><span class="tv">16:25</span><span class="tp">عصراً</span></div>
   </div>
-
-  <!-- ===== APPROVAL ===== -->
-  <div class="approval">
-    <div class="appbox">
-      <div class="cap">إعداد البرنامج</div>
-      <div class="sigline"></div>
-      <div class="fields"><span>الاسم والتوقيع</span><span>التاريخ</span></div>
-    </div>
-    <div class="appbox">
-      <div class="cap">الاعتماد</div>
-      <div class="sigline"></div>
-      <div class="fields"><span>الاسم والتوقيع</span><span>التاريخ</span></div>
-    </div>
-  </div>
-
-  <!-- ===== FOOTER ===== -->
-  <div class="footer">
-    <div class="pg">PAGE 1 / 1</div>
-    <div class="note">برنامج التحرّكات والرحلات · جميع الأوقات بالتوقيت المحلّي · الوصول إلى زيوريخ ثمّ التوجّه براً إلى جنيف</div>
-  </div>
-  <div class="maroon-bar"></div>
 
 </div>
 </body>

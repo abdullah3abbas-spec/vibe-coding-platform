@@ -7,6 +7,9 @@ LON_MIN, LON_MAX = -11.0, 55.0
 LAT_MIN, LAT_MAX = 21.0, 59.0
 W, H = 1000.0, 700.0
 
+# map panel size (mm) — only the ratio matters; keep in sync with .map-panel CSS
+PANEL_W, PANEL_H = 178.0, 116.0
+
 def project(lon, lat):
     x = (lon - LON_MIN) / (LON_MAX - LON_MIN) * W
     y = (LAT_MAX - lat) / (LAT_MAX - LAT_MIN) * H
@@ -80,11 +83,23 @@ def build():
     (zcx, zcy), (ztx, zty) = arc("doha", "zurich", 0.11)
 
     s = []
-    # viewBox tuned to the panel ratio (180mm wide / 78mm tall = 2.308) so the
-    # whole composition — Paris cluster at left through Doha origin at right —
-    # shows with no cropping, geography fills every edge, and Doha (far south)
-    # keeps clear margin below its label.
-    s.append('<svg class="map-svg" viewBox="-89 134 1288 558" '
+    # Auto-fit the viewBox to the panel ratio: contain every city + label with
+    # margin, then expand the shorter axis (into surrounding sea/land) so the
+    # composition fills the panel edge-to-edge with no cropping or distortion.
+    cx0, cy0, cx1, cy1 = 150, 157, 1061, 635   # content bounds (city + labels)
+    m = 46
+    cx0 -= m; cy0 -= m; cx1 += m; cy1 += m
+    cw, ch = cx1 - cx0, cy1 - cy0
+    ccx, ccy = (cx0 + cx1) / 2, (cy0 + cy1) / 2
+    R = PANEL_W / PANEL_H
+    if R >= cw / ch:
+        vw, vh = ch * R, ch
+    else:
+        vw, vh = cw, cw / R
+    vx, vy = ccx - vw / 2, ccy - vh / 2
+    vb = f"{vx:.0f} {vy:.0f} {vw:.0f} {vh:.0f}"
+    print("viewBox:", vb, "panel ratio", round(R, 3))
+    s.append(f'<svg class="map-svg" viewBox="{vb}" '
              'xmlns="http://www.w3.org/2000/svg" '
              'preserveAspectRatio="xMidYMid meet" role="img" '
              'aria-label="خريطة مسارات الرحلات">')

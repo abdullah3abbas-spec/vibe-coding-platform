@@ -4,6 +4,10 @@ A single-page **A4 (210×297 mm)**, Arabic **RTL**, ministerial-grade program co
 official missions (Paris + Geneva), in the Qatar MOFA visual identity. Real **Lusail** font
 embedded in the PDF.
 
+The page is composed of just two enlarged sections that fill the sheet edge-to-edge:
+**01 — the route map** and **02 — the detailed itinerary table** (no title header, no
+approval boxes, no footer).
+
 ## Deliverables
 - **`final.html`** — self-contained document (inline vector map SVG, `@font-face` real Lusail).
 - **`travel-program-june-2026.pdf`** — print-perfect single page, Lusail embedded (verified).
