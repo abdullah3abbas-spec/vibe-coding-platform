@@ -43,7 +43,7 @@ body{font-family:var(--ar);color:var(--ink);-webkit-font-smoothing:antialiased;
 
 /* ===================== MAP ===================== */
 .map-panel{position:relative;border:1px solid var(--line);border-radius:13px;overflow:hidden;
-  background:linear-gradient(180deg,#FDFCFB,#F7EFF1);height:116mm;flex:none;
+  background:linear-gradient(180deg,#FDFCFB,#F7EFF1);height:104mm;flex:none;
   box-shadow:inset 0 0 0 1px #fff}
 .map-svg{display:block;width:100%;height:100%}
 .map-svg .city{font-family:var(--ar);font-weight:500;font-size:17px;fill:var(--ink)}
@@ -105,6 +105,11 @@ body{font-family:var(--ar);color:var(--ink);-webkit-font-smoothing:antialiased;
 .rest{background-image:repeating-linear-gradient(-45deg,#F8F3F4 0 7px,#FFFFFF 7px 14px)}
 .event{background:#F3E1E6}
 .event .stitle{color:var(--maroon-deep)}
+.transfer{background:#FBF5E9;box-shadow:inset 4px 0 0 var(--gold)}
+.transfer .stitle{color:var(--maroon-deep)}
+.transfer .ssub{font-weight:400;color:var(--muted);font-size:12.5px}
+.transfer .sdate{font-family:var(--ar);font-weight:500;font-size:12.5px;color:var(--gold);
+  direction:rtl}
 .tbl > div:last-child{border-bottom:none}
 </style>
 </head>
@@ -118,7 +123,7 @@ body{font-family:var(--ar);color:var(--ink);-webkit-font-smoothing:antialiased;
     <span class="sec-rule"></span>
   </div>
   <div class="map-panel">
-    <svg class="map-svg" viewBox="104 69 1003 654" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة مسارات الرحلات">
+    <svg class="map-svg" viewBox="104 106 1003 580" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة مسارات الرحلات">
 <defs>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFCFB"/><stop offset="1" stop-color="#F7EFF1"/></linearGradient>
 <radialGradient id="doharing" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8A1538"/><stop offset="1" stop-color="#6E0F2C"/></radialGradient>
@@ -287,7 +292,7 @@ body{font-family:var(--ar);color:var(--ink);-webkit-font-smoothing:antialiased;
     <div class="divider">
       <span class="mtag">M-01</span>
       <span class="mtitle">المهمة الأولى — باريس</span>
-      <span class="mrange">11 – 14 يونيو</span>
+      <span class="mrange">11 – 13 يونيو</span>
     </div>
 
     <!-- 11 Jun -->
@@ -324,6 +329,13 @@ body{font-family:var(--ar);color:var(--ink);-webkit-font-smoothing:antialiased;
     <div class="c-route"><div class="route"><span class="city">الدوحة</span><span class="arr">←</span><span class="city">زيوريخ</span></div></div>
     <div class="c-time"><span class="tv">08:50</span><span class="tp">صباحاً</span></div>
     <div class="c-time"><span class="tv">14:20</span><span class="tp">بعد الظهر</span></div>
+
+    <!-- GROUND TRANSFER (Zurich airport -> Four Seasons Geneva) -->
+    <div class="special transfer">
+      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8A1538" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l1.6-4.3A2 2 0 0 1 8.5 7.4h7a2 2 0 0 1 1.9 1.3L19 13"/><path d="M3 13h18v4a1 1 0 0 1-1 1h-1.6"/><path d="M6.6 18H5a1 1 0 0 1-1-1v-4"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/></svg></span>
+      <span class="stitle">الانتقال البرّي إلى جنيف <span class="ssub">— من مطار زيورخ إلى فندق فورسيزونز (جنيف)</span></span>
+      <span class="sdate">بالسيّارة · 3 ساعات · الاثنين 15 يونيو</span>
+    </div>
 
     <!-- EVENT -->
     <div class="special event">

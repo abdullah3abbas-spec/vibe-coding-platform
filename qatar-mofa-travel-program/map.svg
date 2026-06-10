@@ -1,4 +1,4 @@
-<svg class="map-svg" viewBox="104 69 1003 654" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة مسارات الرحلات">
+<svg class="map-svg" viewBox="104 106 1003 580" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="خريطة مسارات الرحلات">
 <defs>
 <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDFCFB"/><stop offset="1" stop-color="#F7EFF1"/></linearGradient>
 <radialGradient id="doharing" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#8A1538"/><stop offset="1" stop-color="#6E0F2C"/></radialGradient>

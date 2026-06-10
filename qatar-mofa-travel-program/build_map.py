@@ -8,7 +8,7 @@ LAT_MIN, LAT_MAX = 21.0, 59.0
 W, H = 1000.0, 700.0
 
 # map panel size (mm) — only the ratio matters; keep in sync with .map-panel CSS
-PANEL_W, PANEL_H = 178.0, 116.0
+PANEL_W, PANEL_H = 180.0, 104.0
 
 def project(lon, lat):
     x = (lon - LON_MIN) / (LON_MAX - LON_MIN) * W
